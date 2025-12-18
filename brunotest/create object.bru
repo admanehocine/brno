@@ -1,0 +1,40 @@
+meta {
+  name: create object
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/objects
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+     "name": "Apple MacBook Pro 16",
+     "data": {
+        "year": -3994.99,
+        "price": 1849.99,
+        "CPU model": "Intel Core i9",
+        "Hard disk size": "1 TB",
+       "Power":"200 Watt"
+     }
+  }
+}
+
+tests {
+  test("tester create",()=>{
+    let corps=req.getBody()
+    let anneeenvoye=corps.data.year
+    let resp=res.getBody()
+    let anneeres=resp.data.year
+    expect(anneeres).to.be.eql(anneeenvoye)
+    expect(resp.data).to.have.property("Power")
+  })
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

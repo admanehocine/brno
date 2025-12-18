@@ -1,0 +1,36 @@
+meta {
+  name: create
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/objects
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+     "name": "Apple MacBook Pro 16",
+     "data": {
+        "year": -3994.99,
+        "price": 1849.99,
+        "CPU model": "Intel Core i9",
+        "Hard disk size": "1 TB",
+       "Power":"200 Watt"
+     }
+  }
+}
+
+tests {
+  test("get object id", ()=>{
+    let id=res.getBody().id
+    bru.setVar("object_id",id)
+  })
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

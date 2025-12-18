@@ -1,0 +1,31 @@
+meta {
+  name: api resfull
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/objects
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status code",()=>{
+    let code=res.getStatus()
+    let text=res.getStatusText()
+    console.log("text: "+text+", code: "+code)
+  })
+  
+  test("all object",()=>{
+    let response=res.getBody()
+    expect(response).to.have.length(13)
+    expect(response[2].data.color).to.be.eql("Cloudy White")
+  })
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
